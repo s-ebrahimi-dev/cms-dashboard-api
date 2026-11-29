@@ -23,11 +23,11 @@ router.post("/chat", async (req, res) => {
 
   } catch (error) {
 
-    console.error(error);
+  console.error("AI ERROR:", error);
 
-    res.status(500).json({
-      error: "AI request failed"
-    });
+  res.status(500).json({
+    error: error.message || "AI request failed"
+  });
 
   }
 
