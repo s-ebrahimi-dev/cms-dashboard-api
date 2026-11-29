@@ -9,6 +9,7 @@ import notificationRouter from "./routes/notifications.js";
 import appointmentRouter from "./routes/appointment.js";
 import vehicleRouter from "./routes/vehicles.js";
 import serviceRouter from "./routes/services.js";
+import aiRouter from "./routes/ai.js";
 dotenv.config();
 
 const app = express();
@@ -37,7 +38,7 @@ app.use("/api/conversations", conversationRouter);
 app.use("/api/appointments", appointmentRouter);
 app.use("/api/vehicles", vehicleRouter);
 app.use("/api/services", serviceRouter);
-
+app.use("/api/ai", aiRouter);
 app.use((req, res) => {
   res.status(404).json({
     message: "Route Not Found !!",
