@@ -29,7 +29,6 @@ function getErrorDetails(error, visited = new Set()) {
     return { retryable: false, statusCode };
   }
 
-  // بررسی خطاهای داخلی
   const nestedErrors = [
     error.lastError,
     error.cause,
@@ -65,7 +64,7 @@ function isTemporaryError(error) {
   );
 }
 
-export async function askAI(message) {
+export async function askAI(messages) {
   const primaryProvider =
     process.env.AI_PRIMARY_PROVIDER || "groq";
 
@@ -84,7 +83,7 @@ export async function askAI(message) {
   try {
     console.log(`Using AI provider: ${primaryProvider}`);
 
-    return await primary(message);
+    return await primary(messages);
 
   } catch (error) {
     console.error(
@@ -92,12 +91,10 @@ export async function askAI(message) {
       error
     );
 
-    // اگر خطا موقت نباشد، Provider دوم اجرا نمی‌شود
     if (!isTemporaryError(error)) {
       throw error;
     }
 
-    // جلوگیری از اجرای دوباره همان Provider
     if (!fallback || primaryProvider === fallbackProvider) {
       throw error;
     }
@@ -106,6 +103,6 @@ export async function askAI(message) {
       `Switching to fallback provider: ${fallbackProvider}`
     );
 
-    return await fallback(message);
+    return await fallback(messages);
   }
 }

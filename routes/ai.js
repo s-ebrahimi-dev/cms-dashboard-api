@@ -7,15 +7,14 @@ router.post("/chat", async (req, res) => {
 
   try {
 
-    const { message } = req.body;
+    const { messages } = req.body;
 
-    if (!message) {
+    if (!Array.isArray(messages) || messages.length === 0) {
       return res.status(400).json({
-        error: "Message is required"
+        error: "Messages are required",
       });
     }
-
-    const answer = await askAI(message);
+    const answer = await askAI(messages);
 
     res.json({
       answer

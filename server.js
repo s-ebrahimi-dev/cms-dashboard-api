@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import userRouter from "./routes/users.js";
 import conversationRouter from "./routes/conversations.js";
-import dotenv from "dotenv";
+import "dotenv/config";
 import cookieParser from "cookie-parser";
 import connectDB from "./configs/db.js";
 import notificationRouter from "./routes/notifications.js";
@@ -10,7 +10,7 @@ import appointmentRouter from "./routes/appointment.js";
 import vehicleRouter from "./routes/vehicles.js";
 import serviceRouter from "./routes/services.js";
 import aiRouter from "./routes/ai.js";
-dotenv.config();
+
 
 const app = express();
 
