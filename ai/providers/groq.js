@@ -1,4 +1,3 @@
-
 import { groq } from "@ai-sdk/groq";
 import { generateText } from "ai";
 

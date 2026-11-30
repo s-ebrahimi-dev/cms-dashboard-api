@@ -67,10 +67,10 @@ function isTemporaryError(error) {
 
 export async function askAI(message) {
   const primaryProvider =
-    process.env.AI_PRIMARY_PROVIDER || "google";
+    process.env.AI_PRIMARY_PROVIDER || "groq";
 
   const fallbackProvider =
-    process.env.AI_FALLBACK_PROVIDER || "groq";
+    process.env.AI_FALLBACK_PROVIDER || "google";
 
   const primary = providers[primaryProvider];
   const fallback = providers[fallbackProvider];
